@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cartelera</title>
+</head>
+<body th:replace="layout :: contenido">
+
+<div>
+    <h2>Cartelera Actual</h2>
+    <table>
+        <tr>
+            <th>Título</th>
+            <th>Género</th>
+            <th>Clasificación</th>
+            <th>Acciones</th>
+        </tr>
+        <tr th:each="pelicula : ${peliculas}">
+            <td th:text="${pelicula.titulo}"></td>
+            <td th:text="${pelicula.genero}"></td>
+            <td th:text="${pelicula.clasificacion}"></td>
+            <td>
+                <a th:href="@{'/funciones/listado?idPelicula=' + ${pelicula.idPelicula}}">Ver Funciones</a>
+            </td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>
